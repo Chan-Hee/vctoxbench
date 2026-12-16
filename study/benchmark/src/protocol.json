@@ -1,0 +1,31 @@
+{
+  "revision": "2026-12-14.1",
+  "primary": ["LDH","Ames","ARE","MMP","AhR","ERa"],
+  "settings": {
+    "HepaRG": {"geo":"GSE284321","hours":24,"dose_uM":[1.0,10.0,100.0]},
+    "MCF7": {"geo":"GSE272548","hours":6,"dose_uM":[1.0,9.433962,100.0]}
+  },
+  "nominal_levels": [4,6,8],
+  "fit": {
+    "seeds":[101,202,303],
+    "batch_compounds":64, "max_epochs":100,
+    "optimizer":"AdamW", "lr":0.0003, "weight_decay":0.0001,
+    "clip_norm":1.0, "patience":10, "min_delta":0.0001,
+    "bottleneck":32, "alpha_rna":0.5,
+    "refit":"integer median of best epochs on inner validation folds, rounded up",
+    "warmup":0, "dropout":0.0
+  },
+  "fixed_readout":{"C":1.0,"solver":"lbfgs","max_iter":3000},
+  "qsar_grid": {
+    "logistic_C":[0.1,1,10], "knn_neighbors":[1,5,11], "svm_C":[0.1,1,10],
+    "rf_min_leaf":[1,3,5],"rf_trees":500,
+    "dmpnn_hidden":300,"dmpnn_depth":3
+  },
+  "features":{"radius":2,"bits":2048,"chirality":true,"rna_ridge_alpha":1.0},
+  "split":{"outer":5,"inner":4,"seed":20261214},
+  "fusion":{"method":"logistic stacking","C":1.0,"features":"cross-fitted scores only"},
+  "metrics":{"primary":"delta_auroc_qv_minus_q","primary_family_size":12,
+             "bootstrap":2000,"bootstrap_seed":8128,"alpha":0.05,"minimum_events_for_interval":10},
+  "scope":{"matched":["Q","V","M","Q+V","Q+M"],"screening":["Q","V","Q+V"]},
+  "adaptation":["frozen","rna","label","joint"]
+}

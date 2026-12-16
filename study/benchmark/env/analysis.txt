@@ -1,0 +1,14 @@
+# Linux, CPython 3.11.15. Deduplication and scaffold checks use RDKit.
+joblib==1.5.3
+llvmlite==0.47.0
+numba==0.65.1
+numpy==2.4.6
+pandas==2.3.3
+pillow==13.0.0
+python-dateutil==4.0.0
+pytz==2026.6
+rdkit==2026.9.2
+scikit-learn==1.8.0
+scipy==1.17.1
+threadpoolctl==3.6.0
+tzdata==2026.6

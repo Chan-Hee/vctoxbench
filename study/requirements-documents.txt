@@ -1,0 +1,4 @@
+# CPython 3.10.13 on Linux. LibreOffice Writer 6.4.7.2 and compatible fonts are required for PDF export.
+python-docx==1.2.0
+lxml==6.2.1
+PyMuPDF==1.28.2

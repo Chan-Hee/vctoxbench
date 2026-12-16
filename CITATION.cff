@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software and record the commit used for your analysis."
+title: "vctoxbench: Virtual cell benchmarking for chemical toxicity prediction beyond structure-based QSAR"
+type: software
+authors:
+  - family-names: Lee
+    given-names: Chanhee
+    affiliation: "School of Systems Biomedical Science, Soongsil University, Seoul, Republic of Korea"
+    orcid: "https://orcid.org/0000-0001-9643-7159"
+  - family-names: Ryu
+    given-names: Jae Yong
+    affiliation: "School of Systems Biomedical Science, Soongsil University, Seoul, Republic of Korea"
+    orcid: "https://orcid.org/0000-0003-0603-1599"
+repository-code: "https://github.com/Chan-Hee/vctoxbench"
+keywords:
+  - toxicogenomics
+  - QSAR
+  - virtual cells
+  - chemical screening

@@ -1,0 +1,11 @@
+{
+  "scope": "Frozen, externally trained backbones with a complete dose series",
+  "ordered_generators": ["PRnet","Perturbed-GE-LDM"],
+  "seed": 20261214, "draws": 8,
+  "aggregation": "mean of draws in native response units, then mean within level across complete stocks, then signed percentile ranks and mean across levels",
+  "controls": "models_audit/vehicle_primary.tsv",
+  "sensitivity_controls": "models_audit/vehicle_sensitivity.tsv",
+  "concentration": {"matched":"stock-specific measured uM","screening":"fixed grid from protocol.json for training and evaluation"},
+  "fold_fitted_transforms_allowed_in_global_inputs": false,
+  "output": "NPZ vectors ids [N] and genes [969] as Unicode, delta [N,3,969] float, levels [4,6,8], model, context, scope and request_sha256 as scalar strings"
+}
