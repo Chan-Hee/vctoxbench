@@ -13,45 +13,39 @@ make example
 
 The ten tests cover equal weighting across tasks, incomplete task sets, integer allocation across folds, the reranking window, scaffold multiplicities in pair resampling and checks on input integrity. In the synthetic example, two of four assay slots are fixed. Only four candidates compete for the last two slots. A highly ranked chemical outside that window cannot displace them.
 
-## Verified snapshot
+## Study data
 
-The CPU badge reports a recorded run on 16 December 2026 using Linux and CPython 3.11.15. All ten [tests](tests/) passed on [the study code at 356b169](https://github.com/Chan-Hee/vctoxbench/tree/356b169b5b70bca63be122dc1a332a3c4872a772). Re-run them locally with <code>make test</code>.
+The two primary screens are [HepaRG, 24 h](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284321) and [MCF-7, 6 h](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE272548). We checked pathway rankings in a [second HepaRG study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296254) and examined MCF-7 exposure conditions in [GSE162855](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162855) and [GSE249377](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249377).
 
-| Check | Input | Verified result |
-|---|---|---|
-| Integrity and scoring | Checkout and synthetic cases | 10 tests passed |
-| Primary comparisons | Online Resource 4 | 12 paired tests matched, including adjusted probabilities and confidence limits |
-| Statistical tables | Archived predictions and observations | 74 recalculated files matched by SHA-256 |
-| Figure sources | Online Resources 3 and 4 | 209 tables checked across 47 figures |
+Scaffold assignments, held-out predictions and figure data are available from the corresponding author, Jae Yong Ryu, on reasonable request. Please specify the analysis or figure and panel. For the primary comparison, request predictions for the two-candidate selection rule. The eight-family analysis uses a different selection rule.
 
-The [study manifest](MANIFEST.sha256) identifies the code and configuration files used for this record. Changes to documentation and citation metadata do not affect the manifest.
+### Replaying the full analysis
 
-## Match code to inputs
-
-Use the copy of Online Resource 4 distributed with this manuscript. Access to the study archive is separate from access to the repository. The archive contains experimental records and unpublished manuscript sources. Keep it outside Git.
+The authors hold the full computational archive separately. The following commands require an authorised copy that matches [RESOURCE.sha256](RESOURCE.sha256). For an individual result, request the relevant table or predictions instead. Keep the archive outside Git.
 
 ~~~bash
-make prepare ARCHIVE="/path/to/ESM_4.zip"
+make prepare ARCHIVE="/path/to/study-archive.zip"
 make reproduce
 make audits
 make estimates JOBS=4
 ~~~
 
-* **prepare** reads [RESOURCE.sha256](RESOURCE.sha256), which pins the digest of the manifest inside the archive. It verifies each of the 6,191 files and materialises a local workspace under <code>.work/Toxicology/</code>. The 379 files in [MANIFEST.sha256](MANIFEST.sha256) come from this checkout and must match their archived counterparts byte for byte. This includes the analysis and plotting code, protocol settings and environment files. The exporter containing the full supplementary file description and correspondence details stays in the archive.
-* **reproduce** checks saved predictions and model choices, then verifies the 12 primary tests. The comparison using eight matched families is an additional analysis with a separate selection rule.
-* **audits** checks the reference, adaptation, transfer, culture, calibration, selection, screening and pathway controls. For the optional panel-level source check, run the command below.
-* **estimates** recalculates 74 numerical tables in 17 groups from the archived observations and predictions. The run record is <code>.work/estimates/verified.json</code>. Each group can also be run separately with [estimates.py](study/estimates.py).
+* **prepare** verifies the archive against [RESOURCE.sha256](RESOURCE.sha256) and checks all 6,191 files. The 379 code and configuration files in [MANIFEST.sha256](MANIFEST.sha256) must match the archived versions byte for byte.
+* **reproduce** checks saved predictions and model choices and verifies the 12 primary tests.
+* **audits** checks adaptation, culture, calibration, ranking, screening and pathway analyses.
+* **estimates** recalculates 74 tables in 17 groups. It records results in <code>.work/estimates/verified.json</code>. To reproduce a single analysis, use [estimates.py](study/estimates.py).
 
 ~~~bash
-.venv/bin/python .work/Toxicology/audit.py --sources /path/to/ESM_3.zip
 .venv/bin/python .work/Toxicology/estimates.py --only ranking --output .work/ranking
 ~~~
 
-Use a new absolute directory for repeated runs, passing the same <code>WORK=/path/to/new-run</code> to each make command starting with <code>prepare</code>. Existing study folders are protected against replacement. Keep Python assertions enabled.
+For a new run pass a fresh absolute path as <code>WORK=/path/to/new-run</code> to each make command, starting with <code>prepare</code>. Keep Python assertions enabled.
 
-## Figures and workbook
+### Figures and tables
 
-Figure generation uses a separate [Python 3.10 environment](study/benchmark/env/figures.txt). EPS export requires Linux libraries for Cairo, Poppler GLib and GObject. Online Resource 4 includes the fonts, illustration assets, figure legends and the file mapping for each panel and table.
+The archived plotting scripts generate a wider set of analyses than the article reports. They use the original archive numbering. For a figure data request, use the numbering in the article and its supplement. Older filenames in script messages refer to internal archive names.
+
+Generating figures uses a separate [Python 3.10 environment](study/benchmark/env/figures.txt) and the graphics assets in the full archive. EPS export requires Cairo, Poppler GLib and GObject.
 
 ~~~bash
 make setup-figures FIG_PYTHON=python3.10
@@ -59,8 +53,21 @@ make figures
 make workbook
 ~~~
 
-The figure directory is <code>.work/graphics/edition/</code>. It includes six main figures, 41 supplementary figures and a source-data archive of 209 tables. The workbook is <code>.work/workbook/final/ESM_2.xlsx</code>. For the document workflow, see <code>.work/Toxicology/README.md</code>.
+Outputs are written under <code>.work/graphics/edition/</code> and <code>.work/workbook/final/</code>.
 
-## Scope
+### Scope of reproduction
 
-Recomputing statistics from held-out scores conditions on the fitted models. Full refitting has separate requirements for raw counts, model checkpoints, hardware and software. The archive describes them in <code>benchmark/UPSTREAM.md</code>, alongside the [reconstruction code](study/benchmark/reconstruct.py). The primary expression screens are [GSE284321](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284321) and [GSE272548](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE272548). Follow the terms of the respective data and model providers.
+Recalculating statistics from held-out scores conditions on the fitted models. Refitting requires raw counts, model checkpoints and the software and hardware described in the archive’s <code>benchmark/UPSTREAM.md</code>. See the [reconstruction code](study/benchmark/reconstruct.py) and the terms of the respective data and model providers.
+
+## Verified snapshot
+
+The CPU badge records a run on Linux with CPython 3.11.15 on 16 December 2026. All ten [tests](tests/) passed on [the study code at 356b169](https://github.com/Chan-Hee/vctoxbench/tree/356b169b5b70bca63be122dc1a332a3c4872a772). Re-run them locally with <code>make test</code>.
+
+| Check | Input | Verified result |
+|---|---|---|
+| Integrity and scoring | Checkout and synthetic cases | 10 tests passed |
+| Primary comparisons | Frozen study archive | 12 paired tests matched, including adjusted probabilities and confidence limits |
+| Statistical tables | Archived predictions and observations | 74 recalculated files matched by SHA-256 |
+| Figure sources | Full analysis archive | 209 source tables checked, including exploratory panels |
+
+The [study manifest](MANIFEST.sha256) identifies the code and configuration files used for this record. Changes to documentation and citation metadata do not affect the manifest.

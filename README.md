@@ -10,7 +10,7 @@ Can virtual cells distinguish chemicals that receive similar QSAR scores? We eva
 
 ## Quick start
 
-Run the tests and a small screening example on Linux with Python 3.11. The example uses synthetic data and requires no GPU or study files.
+Run the tests and a small screening example on Linux with Python 3.11. It uses synthetic data and runs on a CPU.
 
 ~~~bash
 git clone https://github.com/Chan-Hee/vctoxbench.git
@@ -18,13 +18,6 @@ cd vctoxbench
 make setup
 make test
 make example
-~~~
-
-To reproduce the 12 primary comparisons, use the study archive supplied separately as **Online Resource 4**.
-
-~~~bash
-make prepare ARCHIVE=/path/to/ESM_4.zip
-make reproduce
 ~~~
 
 [Reproduction guide](REPRODUCE.md) · [Analysis code](#analysis-code) · [Data sources](#data-sources) · [Citation](#citation)
@@ -55,6 +48,8 @@ make reproduce
 | MCF-7 | 6 h | [GSE272548](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE272548) |
 
 We evaluated LDH release, bacterial mutagenicity (Ames), antioxidant response element activation, mitochondrial membrane potential loss, and activation of the aryl hydrocarbon and oestrogen receptors (AhR and ERα). Each assay and exposure setting defines one task. Chemicals were grouped by scaffold for five outer test folds and four inner validation folds.
+
+The [reproduction guide](REPRODUCE.md#study-data) links the other expression studies and explains how to request scaffold assignments, held-out predictions or data for a specific figure.
 
 ## Citation
 
