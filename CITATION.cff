@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software and record the commit used for your analysis."
 title: "vctoxbench: Virtual cell benchmarking for chemical toxicity prediction beyond structure-based QSAR"
 type: software
+license: MIT
 authors:
   - family-names: Lee
     given-names: Chanhee

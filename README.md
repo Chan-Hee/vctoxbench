@@ -1,60 +1,63 @@
 # vctoxbench
 
-**Do virtual cells help prioritise chemicals for toxicity testing when molecular structure is already known?**
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?logo=opensourceinitiative&logoColor=white)](LICENSE) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?logo=python&logoColor=white)](study/benchmark/env/analysis.txt) [![CPU tests: 10 of 10 verified](https://img.shields.io/badge/CPU%20tests-10%2F10-23856B.svg?logo=linux&logoColor=white)](REPRODUCE.md#verified-snapshot) [![Cite this software](https://img.shields.io/badge/Cite-CFF-65589F.svg?logo=github&logoColor=white)](CITATION.cff)
 
-[Figure 1](results/_paper/Figure1.png) · [Quick start](#quick-start) · [Reproduce the study](REPRODUCE.md) · [Cite this software](CITATION.cff)
+**Virtual cell predictions of HepaRG and MCF-7 responses add little to structure-based QSAR across six toxicological endpoints**
 
-We compare structure-based QSAR with the same models augmented by predicted or measured transcriptional responses. All three approaches are evaluated on the same held-out chemicals within each task.
+Chanhee Lee and Jae Yong Ryu · Soongsil University
 
-<p align="center">
-  <a href="results/_paper/Figure1.png"><img width="830" src="results/_paper/Figure1.png" alt="Acetaminophen exemplifies the two cell screens, assay coverage, comparison of RNA sources and chemical selection at a fixed testing budget."></a>
-</p>
-
-**Figure 1. From exposure to chemical selection.** The example follows acetaminophen through the HepaRG and MCF-7 screens to a ranked list for follow-up testing. [Artwork credit](#artwork)
-
-## Benchmark
-
-| | Scope |
-|---|---|
-| Exposure settings | HepaRG at 24 h and MCF-7 at 6 h |
-| Endpoints | LDH release, Ames mutagenicity, ARE activation, mitochondrial membrane potential loss, AhR activation and ERα activation |
-| Response models | 13 families evaluated, eight with matching genes, concentrations and settings |
-| Validation | Five outer scaffold folds and four inner folds, with comparisons paired within tasks |
-| Decisions | Discrimination, adaptation, resolution of close chemical ranks, pathway recovery and screening yield |
+Can virtual cells distinguish chemicals that receive similar QSAR scores? We evaluated **13 model families** and compared **eight** on a common set of genes and exposure conditions. When QSAR ranked active and inactive chemicals side by side, measured expression separated them more reliably than predicted expression did.
 
 ## Quick start
 
-Linux and Python 3.11 are sufficient for the CPU tests. The example uses invented ranks and labels. It runs the same shortlist function used in the study without downloading any experimental records.
+Run the tests and a small screening example on Linux with Python 3.11. The example uses synthetic data and requires no GPU or study files.
 
 ~~~bash
+git clone https://github.com/Chan-Hee/vctoxbench.git
+cd vctoxbench
 make setup
 make test
 make example
 ~~~
 
-With the study's **Online Resource 4** available locally, run the primary analysis from held-out predictions.
+To reproduce the 12 primary comparisons, use the study archive supplied separately as **Online Resource 4**.
 
 ~~~bash
 make prepare ARCHIVE=/path/to/ESM_4.zip
 make reproduce
 ~~~
 
-The first command checks every source and input against the manifest for this edition. The second verifies the 12 task-level comparisons, adjusted probabilities and confidence limits. No GPU is needed. [Reproduction instructions](REPRODUCE.md) cover additional analyses, figures, the workbook and refitting.
+[Reproduction guide](REPRODUCE.md) · [Analysis code](#analysis-code) · [Data sources](#data-sources) · [Citation](#citation)
 
-## Where to start reading the code
+## Study design
 
-| Question | Entry points |
+<p align="center">
+  <a href="results/_paper/Figure1.png"><img width="720" src="results/_paper/Figure1.png" alt="Acetaminophen illustrates the two expression screens, assay coverage, validation on held-out scaffolds and selection for follow-up testing."></a>
+</p>
+
+**Figure 1. From exposure to chemical selection.** The example follows acetaminophen from the HepaRG and MCF-7 screens to a ranked list for follow-up testing.
+
+## Analysis code
+
+| Research question | Entry points |
 |---|---|
-| How were chemicals and models compared? | [Protocol](study/benchmark/src/protocol.json) · [Primary comparison](study/benchmark/run.py) · [Model selection](study/figure2/) |
-| What changes after adaptation? | [Adaptation](study/benchmark/src/adapt.py) · [Direct readouts](study/panels/direct/) · [Training records](study/benchmark/verify_training.py) |
-| Can RNA separate chemicals with similar QSAR scores? | [Ranking](study/panels/ranking/rerank.py) · [Culture comparisons](study/panels/ranking/culture_orders.py) |
-| Are pathway responses preserved? | [Biological analyses](study/panels/biology/) · [Exchange control](study/audit_exchange.py) |
-| Which chemicals get tested? | [Allocation and selection](study/panels/ranking/sampling.py) · [Sensitivity to budget](study/panels/ranking/budget.py) |
+| Does predicted RNA improve on QSAR? | [Protocol](study/benchmark/src/protocol.json) · [Primary tests](study/benchmark/run.py) · [Model selection](study/figure2/) |
+| Does adaptation improve toxicity prediction? | [Adaptation](study/benchmark/src/adapt.py) · [Direct readouts](study/panels/direct/) · [Training checks](study/benchmark/verify_training.py) |
+| Can RNA resolve close QSAR rankings? | [Chemical ranking](study/panels/ranking/rerank.py) · [Culture comparisons](study/panels/ranking/culture_orders.py) |
+| Do models recover pathway responses for individual chemicals? | [Pathway analyses](study/panels/biology/) · [Profile exchange](study/audit_exchange.py) |
+| Which chemicals are selected at a fixed testing budget? | [Selection](study/panels/ranking/sampling.py) · [Budget sensitivity](study/panels/ranking/budget.py) |
+
+## Data sources
+
+| Cell system | Exposure | Expression screen |
+|---|---|---|
+| HepaRG | 24 h | [GSE284321](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284321) |
+| MCF-7 | 6 h | [GSE272548](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE272548) |
+
+We evaluated LDH release, bacterial mutagenicity (Ames), antioxidant response element activation, mitochondrial membrane potential loss, and activation of the aryl hydrocarbon and oestrogen receptors (AhR and ERα). Each assay and exposure setting defines one task. Chemicals were grouped by scaffold for five outer test folds and four inner validation folds.
 
 ## Citation
 
-Chanhee Lee and Jae Yong Ryu, School of Systems Biomedical Science, Soongsil University. Please identify the Git commit used in any reproduction. The [citation file](CITATION.cff) provides the software record.
+Use [CITATION.cff](CITATION.cff) to cite the software and include the Git commit used for your analysis.
 
-## Artwork
-
-The culture plates in Figure 1 are by Ryan Kissinger, NIAID Visual & Medical Arts, [NIH BioArt Source, BIOART-000838](https://bioart.niaid.nih.gov/bioart/838), public domain. OpenAI Codex assisted with plotting code. Figure 1 is the image embedded in the manuscript.
+[MIT license](LICENSE) · [Credits and third-party terms](NOTICE.md)

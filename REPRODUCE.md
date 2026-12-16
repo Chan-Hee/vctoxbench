@@ -13,6 +13,19 @@ make example
 
 The ten tests cover equal weighting across tasks, incomplete task sets, integer allocation across folds, the reranking window, scaffold multiplicities in pair resampling and checks on input integrity. In the synthetic example, two of four assay slots are fixed. Only four candidates compete for the last two slots. A highly ranked chemical outside that window cannot displace them.
 
+## Verified snapshot
+
+The CPU badge reports a recorded run on 16 December 2026 using Linux and CPython 3.11.15. All ten [tests](tests/) passed on [the study code at 356b169](https://github.com/Chan-Hee/vctoxbench/tree/356b169b5b70bca63be122dc1a332a3c4872a772). Re-run them locally with <code>make test</code>.
+
+| Check | Input | Verified result |
+|---|---|---|
+| Integrity and scoring | Checkout and synthetic cases | 10 tests passed |
+| Primary comparisons | Online Resource 4 | 12 paired tests matched, including adjusted probabilities and confidence limits |
+| Statistical tables | Archived predictions and observations | 74 recalculated files matched by SHA-256 |
+| Figure sources | Online Resources 3 and 4 | 209 tables checked across 47 figures |
+
+The [study manifest](MANIFEST.sha256) identifies the code and configuration files used for this record. Changes to documentation and citation metadata do not affect the manifest.
+
 ## Match code to inputs
 
 Use the copy of Online Resource 4 distributed with this manuscript. Access to the study archive is separate from access to the repository. The archive contains experimental records and unpublished manuscript sources. Keep it outside Git.
