@@ -1,5 +1,10 @@
 """Structural comparators, response learners, transfer and sensitivity to compound allocation."""
 from plot import *
+
+def gain_label(change):
+    # Same number of decimal places for all cells. Never print a signed zero.
+    return '0.000' if abs(change) < 0.0005 else nice(change, 3, plus=True)
+
 TASKIDX=pd.MultiIndex.from_product([CT,EP])
 def fig6():
     d=Drawing('S6',203.5)
@@ -165,7 +170,7 @@ def fig8():
         tmp=c[c.baseline==base].pivot(index='kernel',columns='method',values='mean').reindex(index=titles,columns=['Mix','Bal']).values
         heat(ax,tmp,-.06,.06,cmap,norm=norm,origin='upper')
         modelblocks(ax,[2,4,6])
-        labelheat(ax,tmp,norm,cmap,lambda v:nice(v,3,plus=True))
+        labelheat(ax,tmp,norm,cmap,gain_label)
         ax.set(xticks=[1,2],xticklabels=['Cosine','Trace scaled'],yticks=[] if j else range(1,8))
         if not j:ax.set_yticklabels(titles)
         ax.xaxis.tick_top();ax.tick_params(length=0,pad=2.6)
@@ -508,7 +513,7 @@ def fig13():
         assert np.isfinite(val).sum()==62 and np.nanmax(val)<.121
         ax=d.axis(50.65,81.06+j*26.8,122.16,25.5)
         heat(ax,val,-.08,.121,cm,norm=norm,origin='upper')
-        labelheat(ax,val,norm,cm,lambda v:nice(v,3,True),8.0);modelblocks(ax,[6],True)
+        labelheat(ax,val,norm,cm,gain_label,8.0);modelblocks(ax,[6],True)
         ax.set(xticks=range(1,13) if not j else [],yticks=range(1,7),yticklabels=labs)
         d.txt(2.6,93.8+j*26.8,lab,8.2,'center',stroke(col),rot=90,bold=True)
         if not j:ax.set_xticklabels(tasknames())
@@ -599,7 +604,7 @@ def fig14():
         unframe(ax,['left']);title(ax,txt,8.28)
     ax=d.axis(96,top,76.9,dy*len(t))
     heat(ax,mat,-.15,.15,cmap,norm=nm,origin='upper')
-    labelheat(ax,mat,nm,cmap,lambda x:nice(x,3,True))
+    labelheat(ax,mat,nm,cmap,gain_label)
     modelblocks(ax,[6,13,17])
     ax.set(xticks=range(1,7),xticklabels=[EN[e] for e in EP],yticks=[])
     ax.xaxis.tick_top();ax.tick_params(length=0,pad=3.65)

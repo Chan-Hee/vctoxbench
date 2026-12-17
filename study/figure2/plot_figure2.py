@@ -189,7 +189,7 @@ def forest(p):
         for sp in hx.spines.values():
             sp.set_visible(False)
         hx.axhline(2.5, color="white", lw=0.7)
-    cax = p.axes(162.65, 11.45, 2.09, 39.2)
+    cax = p.axes(161.00, 11.45, 2.09, 39.2)
     # Draw the smooth colour ramp at high resolution to prevent hairlines between vector cells.
     cax.imshow(
         np.broadcast_to(np.linspace(0.0, 1.0, 1350)[:,None], (1350,75)),
@@ -311,8 +311,8 @@ PAIRED = (
 def paired(p, t):
     heading(p, 0.8, t + 3.0, "c", "RNA source (969 genes)")
     p.lt(42.60, t + 3.2, "Mean AUROC", 6.87, INK)
-    key(p, 63.5, t + 3.2, V, f"Predicted {A.loc[('Q','V8')].combined_auc:.3f}", "o", 4.1)
-    key(p, 88.9, t + 3.2, M, f"Measured {A.loc[('Q','M')].combined_auc:.3f}", "s", 3.8)
+    key(p, 63.5, t + 3.2, V, f"Predicted {A.loc[('Q','V8')].combined_auc:.3f}", "o", 3.30)
+    key(p, 88.9, t + 3.2, M, f"Measured {A.loc[('Q','M')].combined_auc:.3f}", "s", 4.12)
     top = t + 12.0
     ht = 54.8
     y = np.arange(12, dtype=float)
@@ -349,12 +349,12 @@ def paired(p, t):
     for i, (x1, x2) in enumerate(
         zip(np.r_[u.delta, u.delta.mean()], np.r_[m.delta, m.delta.mean()])
     ):
-        off = 0.236 if abs(x2 - x1) < 0.007 else 0.0
-        ax.plot([x1, x2], [y[i] - off, y[i] + off], color="#929EAA", lw=0.84, zorder=1)
-        for x, col, mark, delta, ms in [(x1, V, "o", -off, 4.13), (x2, M, "s", off, 3.69)]:
+        # Draw the circle last so both shapes remain visible when the estimates coincide.
+        ax.plot([x1, x2], [y[i], y[i]], color="#929EAA", lw=0.84, zorder=1)
+        for x, col, mark, ms in [(x2, M, "s", 4.12), (x1, V, "o", 3.30)]:
             ax.plot(
                 x,
-                y[i] + delta,
+                y[i],
                 marker=mark,
                 mfc=col,
                 ms=ms,

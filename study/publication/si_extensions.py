@@ -198,7 +198,10 @@ def fig28():
         x=np.arange(len(arms))
         t=a.pivot(index=['context','endpoint'],columns='arm',values='change')[['QS+'+v for v in arms]]
         u=t.loc['all','mean'].values
-        for v in t.drop(('all','mean')).values:
+        # 'mean' includes two setting averages as well as the overall mean.
+        tasks = t.loc[t.index.get_level_values('endpoint') != 'mean']
+        assert len(tasks) == 12 and tasks.groupby(level='context').size().eq(6).all()
+        for v in tasks.values:
             if not j:ax.plot(x,v,lw=.47,marker='o',ms=2.47,mew=0,c=Q,alpha=.52)
             else:ax.scatter(x,v,s=8.6,c=Q,lw=0,alpha=.65)
         info=a[a.context=='all'].set_index('arm').loc[['QS+'+v for v in arms]]

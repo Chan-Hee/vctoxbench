@@ -16,7 +16,7 @@ def adjacent(p):
     for axis in ['x','y']:
         getattr(a,'set_'+axis+'scale')('asinh',linear_width=.018)
         ticks=[-.5,-.1,-.02,0,.02,.1,.5]
-        getattr(a,'set_'+axis+'lim')(-1.12,1.12)
+        getattr(a,'set_'+axis+'lim')(-1.37,1.37)
         getattr(a,'set_'+axis+'ticks')(ticks,labels=['−0.5','−0.1','−0.02','0','0.02','0.1','0.5'])
         getattr(a,axis+'axis').set_minor_locator(NullLocator())
     a.tick_params(labelsize=6.24)
@@ -29,14 +29,22 @@ def adjacent(p):
             m=((x>0)==i)&((y>0)==j)
             co=cols[i][j]
             a.scatter(x[m],y[m],c=co,s=5.55,alpha=.57,lw=0,edgecolor='none')
-            a.text([.021,.979][i],[.022,.98][j],str(m.sum()),fontsize=7.36,fontweight='bold',bbox=dict(facecolor='white',edgecolor='none',pad=.72),c=edge(co,.65),ha=['left','right'][i],va=['bottom','top'][j],transform=a.transAxes)
+            label=[['Neither correct','Measured RNA only'],['Predicted RNA only','Both correct']][i][j]
+            # Keep the outermost number bold and the adjoining description secondary.
+            for is_count,text in [(True,str(m.sum())),(False,label)]:
+                inset = 2.1 if is_count else 16.5
+                a.annotate(text,(i,j),xycoords='axes fraction',
+                                xytext=(inset*(1-2*i),2.20 if j==0 else -7.05),
+                                textcoords='offset points',ha=['left','right'][i],va='baseline',
+                                weight='bold' if is_count else 'normal',fontsize=7.4 if is_count else 6.25,
+                                color=edge(co,.65),gid='quadrant')
     b=p.axes(113.8,15.2,57.55,54.8)
     z=rankdata('pairs').query("design=='paired' and rule=='adjacent'")
     b.set(xlim=(41.5,82.5),xticks=[45,50,55,60,65,70,75,80],ylim=(14.88,-.59),yticks=[],xlabel='Correct rankings (%)')
     vzero(b,50);b.spines['left'].set_visible(False)
-    armkeys=[('structure',Q,'s','Ensemble'),('eight',V,'o','+ Predicted RNA'),('measured',M,'s','+ Measured RNA')]
+    armkeys=[('structure',Q,'s','QSAR ensemble'),('eight',V,'o','+ Predicted RNA'),('measured',M,'s','+ Measured RNA')]
     for j,(arm,col,m,s) in enumerate(armkeys):
-        key(p,[87.75,109.3,141.7][j],10.35,s,col,m,3.64,j==0,6.7)
+        key(p,[83.2,113.6,143.8][j],10.35,s,col,m,[3.27,3.30,4.12][j],j==0,6.7)
     for k,cell in enumerate(CELLS):
         p.lt(81.55,[17.32,40.55][k],CELLNAME[cell],6.7,INK,True)
         for j,e in enumerate(EP):
@@ -46,9 +54,11 @@ def adjacent(p):
             b.text(40.7,y,ASSAY[e]+' ('+str(q.pairs.iloc[0])+')',ha='right',va='center',fontsize=6.52)
             b.plot([q.loc[h,'fraction']*100 for h in ['eight','measured']],[y+.125,y+.125],c='#929DA8',lw=.62,zorder=1)
             values=q.fraction*100
-            overlap=(abs(values.eight-values.measured)<1.2)
+            # The open QSAR square sits above both RNA estimates. Ties share a centre.
             for i,(arm,c,m,s) in enumerate(armkeys):
-                b.plot(values[arm],y+([0,-.216,.216][i] if overlap else [-.210,.125,.125][i]),m,ms=[3.27,3.72,3.60][i],mfc='white' if i==0 else c,mec=edge(c),mew=.61 if i==0 else .31,zorder=3+i)
+                b.plot(values[arm],y+[-.210,.125,.125][i],m,ms=[3.27,3.30,4.12][i],
+                       mfc='white' if i==0 else c,mec=edge(c) if i!=1 else '#126D66',
+                       mew=.61 if i==0 else .31,zorder=[3,5,4][i])
     for y in (5.76,12.45):
         b.plot([20,82],[y,y],lw=.42,color='#D0D5DA',clip_on=False,zorder=-1)
     b.text(20.0,13.68,'Task mean',fontsize=6.75,weight='bold',va='center')

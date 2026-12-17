@@ -354,7 +354,7 @@ def fig20():
         modelblocks(ax,[[2],[2,5,12,15]][k],True)
         for j,lab in enumerate(labels):
             d.txt(x+w*(j+.5)/len(cols),28.52,lab,8.,'center',rot=90,va='bottom')
-        if not k:labelheat(ax,m,norm,'RdBu_r',lambda v:nice(v,2).replace('0.','.'))
+        if not k:labelheat(ax,m,norm,'RdBu_r',lambda v:'.00' if abs(v)<.005 else nice(v,2).replace('0.','.'))
     d.line(5.16,top+h*49/62,58.24,top+h*49/62,Q,.45)
     d.save()
 

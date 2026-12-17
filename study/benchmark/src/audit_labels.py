@@ -22,7 +22,8 @@ with rdBase.BlockLogs():
     for b in blocks:
         if not b.strip():
             continue
-        b = b.strip("\n\r")
+        # Keep the final SDF property even when its value ends the block.
+        b = b.strip("\n\r") + "\n"
         m = Chem.MolFromMolBlock(
             b.split("M  END")[0] + "M  END\n", removeHs=True, sanitize=True, strictParsing=False
         )

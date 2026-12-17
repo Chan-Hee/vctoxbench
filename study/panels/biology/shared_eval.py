@@ -61,12 +61,14 @@ def main():
             u=df.query('setting==@cell and assay==@ep').set_index('parent_key').loc[ref.parent_key]
             assert np.array_equal(u.y,ref[ep])
             for tag in SRC:ref[ep+'_'+tag]=u['QS' if tag=='baseline' else 'QS_'+tag].values
-        def percentile(col):
-            q=ref.groupby('outer')[col]
-            return (q.rank('average')-.5)/q.transform('size')
+        def rank_difference(tag):
+            # The assays share the same fold. Divide once to preserve exact ties.
+            are = ref.groupby('outer')['ARE_' + tag]
+            mmp = ref.groupby('outer')['MMP_' + tag]
+            return (are.rank('average') - mmp.rank('average')) / are.transform('size')
         def lodds(col):return logit(ref[col].clip(lower=1e-7,upper=1-1.e-7))
         for tag in SRC:
-            ref['rank_'+tag]=percentile('ARE_'+tag)-percentile('MMP_'+tag)
+            ref['rank_'+tag] = rank_difference(tag)
             ref['odds_'+tag]=lodds('ARE_'+tag)-lodds('MMP_'+tag)
         for test,(mask,pos,col) in tests.items():
             t=ref[ref.status.isin(mask)]

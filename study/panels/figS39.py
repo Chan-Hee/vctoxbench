@@ -55,7 +55,7 @@ def classification(p):
         rows(a, order, ['']*len(order) if j else None)
         a.set(xlim=(-.115,.235), xticks=[-.1,0,.1,.2], xlabel='ΔAUROC over ensemble')
         a.xaxis.set_major_formatter(decimals(1))
-        a.set_title(f'{ep} ({pos} of {n} active)\nQSAR AUROC {t.baseline.unique().item():.3f}', pad=4.74)
+        a.set_title(f'{ep} ({pos} of {n} active)\nEnsemble AUROC {t.baseline.unique().item():.3f}', pad=4.74)
         a.axhline(7.5, color='#BDC6CE', lw=.46)
         for i, source in enumerate(order):
             if source=='V8' and ep=='p53':

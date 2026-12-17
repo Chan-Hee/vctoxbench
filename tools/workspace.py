@@ -45,7 +45,7 @@ def verify_source(repo):
 
 
 def prepare(repo, archive, destination):
-    """Bind this version of the code to its own Online Resource 4, without overwriting runs."""
+    """Bind this version of the code to its input archive, without overwriting runs."""
     source = verify_source(repo)
     resource = manifest((repo / 'RESOURCE.sha256').read_text())
     manifest_key = 'Toxicology/SHA256SUMS'
@@ -54,15 +54,15 @@ def prepare(repo, archive, destination):
     with ZipFile(archive) as z:
         names = z.namelist()
         if len(set(names)) != len(names) or manifest_key not in names:
-            raise ValueError('Expected one unmodified Online Resource 4 archive')
+            raise ValueError('Expected one unmodified input archive')
         raw = z.read(manifest_key)
         if hashlib.sha256(raw).hexdigest() != resource[manifest_key]:
-            raise ValueError('Archive version mismatch. Use the supplement paired with this checkout.')
+            raise ValueError('Archive version mismatch. Use the archive paired with this checkout.')
         inventory = manifest(raw.decode('utf-8'))
         if set(names) != {manifest_key} | {'Toxicology/' + name for name in inventory}:
             raise ValueError('Unexpected or missing file in archive')
         if any(inventory.get(p) != value for p, value in source.items()):
-            raise ValueError('Git sources do not match the supplement')
+            raise ValueError('Git sources do not match the archive')
         destination.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=destination.parent) as tmp:
             work = Path(tmp) / 'Toxicology'
@@ -106,7 +106,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_mutually_exclusive_group()
     command.add_argument('--verify', type=Path, help='Check the local study version')
-    command.add_argument('--archive', type=Path, help='Local ESM_4.zip for this edition')
+    command.add_argument('--archive', type=Path, help='Local VCtoxBench_inputs.zip for this edition')
     parser.add_argument('--out', type=Path, default=ROOT / '.work/Toxicology')
     args = parser.parse_args()
     if args.verify:

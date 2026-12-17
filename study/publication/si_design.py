@@ -119,7 +119,9 @@ def fig2():
             a,b=fp(v.p25),fp(v.p75)
             d.rect(a,y+off-.525,max(.13,b-a),1.05,col,z=2)
             d.line(fp(v.p50),y+off-.48,fp(v.p50),y+off+.48,WHITE if b-a>.27 else stroke(col),.55,z=4)
-        for x,val in [(137,comma(row.n)),(155,nice(100*row.over_100/row.n,1)),(172.8,int(row.maximum))]:
+        pct = 100 * row.over_100 / row.n
+        displayed = '<0.1' if 0 < pct < 0.05 else f'{pct:.1f}'
+        for x,val in [(137,comma(row.n)),(155,displayed),(172.8,int(row.maximum))]:
             d.txt(x,y,val,8.0,'right')
         y+=3.48
     assert y<=yy1+2.1,y

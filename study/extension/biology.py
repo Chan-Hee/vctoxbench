@@ -103,9 +103,11 @@ def stress():
                 df[e+'_'+arm]=t[arm].to_numpy()
         for k in arms:
             # Relative ranks computed for all 582 parents, before examining single positives.
-            def rank(z):
-                return (z.groupby('outer_fold')[k].rank('average')-.5)/z.groupby('outer_fold')[k].transform('size')
-            df['rank_'+k]=rank(a)-rank(b)
+            # Both ranks have the same denominator. Subtract midranks before
+            # dividing so that tied differences receive identical scores.
+            ra = a.groupby('outer_fold')[k]
+            rb = b.groupby('outer_fold')[k]
+            df['rank_'+k] = (ra.rank('average') - rb.rank('average')) / ra.transform('size')
             df['odds_'+k]=logit(np.clip(a[k],1e-7,1-1e-7))-logit(np.clip(b[k],1e-7,1-1e-7))
         for l in (4,6,8):
             m=markers.loc[(markers.context==c)&(markers.level==l)].set_index('parent_key').loc[df.parent_key]

@@ -22,6 +22,8 @@ make example
 
 [Reproduction guide](REPRODUCE.md) · [Analysis code](#analysis-code) · [Data sources](#data-sources) · [Citation](#citation)
 
+To check the paper from held-out predictions, use the [score replay](REPRODUCE.md#article-results) with the companion data package. The [figure exporter](tools/export_plates.py) maps the full graphics archive to the six main and 18 supplementary figures.
+
 ## Study design
 
 <p align="center">

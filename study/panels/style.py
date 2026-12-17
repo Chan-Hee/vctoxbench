@@ -168,6 +168,7 @@ def publication_type(fig):
         size = artist.get_fontsize()
         if not artist.get_text().strip():
             continue
+        if artist.get_gid() == 'quadrant': continue
         if size<7.7:
             artist.set_fontsize(8.12 if artist.get_weight()=='bold' else 8.0)
         elif 7.2<=size<8:

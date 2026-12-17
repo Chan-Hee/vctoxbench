@@ -34,11 +34,11 @@ example:
 	"$(PY)" -B tools/screening_example.py
 
 prepare: check
-	@test -n "$(ARCHIVE)" || { echo 'Set ARCHIVE to the path of ESM_4.zip' >&2; exit 2; }
+	@test -n "$(ARCHIVE)" || { echo 'Set ARCHIVE to the path of VCtoxBench_inputs.zip' >&2; exit 2; }
 	"$(RUN_PY)" -I tools/workspace.py --archive "$(ARCHIVE)" --out "$(DATA)"
 
 verify: check
-	@test -f "$(DATA)/SHA256SUMS" || { echo 'Run make prepare ARCHIVE=/path/to/ESM_4.zip first' >&2; exit 2; }
+	@test -f "$(DATA)/SHA256SUMS" || { echo 'Run make prepare ARCHIVE=/path/to/VCtoxBench_inputs.zip first' >&2; exit 2; }
 	"$(RUN_PY)" -I tools/workspace.py --verify "$(DATA)"
 	cd "$(DATA)" && "$(RUN_PY)" -I replay.py check
 
@@ -62,3 +62,15 @@ figures: verify
 
 workbook: verify
 	cd "$(DATA)" && "$(FIG_PY)" -B replay.py workbook --output "$(WORK)/workbook"
+
+.PHONY: scores check-scores check-plots
+SCORES ?=
+scores check-scores:
+	@test -n "$(SCORES)" || { echo 'Set SCORES to the path of VCtoxBench_data.zip' >&2; exit 2; }
+	"$(PY)" -B tools/scores.py "$(SCORES)" $(if $(filter check-scores,$@),--quick,)
+
+check-plots: verify
+	PYTHONPATH="$(DATA)/figure2" "$(FIG_PY)" -B paper/checks/verify_rows.py 2
+	PYTHONPATH="$(DATA)/panels" "$(FIG_PY)" -B paper/checks/verify_rows.py 4
+	PYTHONPATH="$(DATA)/panels" "$(FIG_PY)" -B paper/checks/check_labels.py
+	"$(PY)" -B paper/checks/check_reversals.py "$(DATA)/panels/ranking/results"

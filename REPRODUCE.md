@@ -19,12 +19,27 @@ The two primary screens are [HepaRG, 24 h](https://www.ncbi.nlm.nih.gov/geo/quer
 
 Scaffold assignments, held-out predictions and figure data are available from the corresponding author, Jae Yong Ryu, on reasonable request. Please specify the analysis or figure and panel. For the primary comparison, request predictions for the two-candidate selection rule. The eight-family analysis uses a different selection rule.
 
-### Replaying the full analysis
+### Article results
 
-The authors hold the full computational archive separately. The following commands require an authorised copy that matches [RESOURCE.sha256](RESOURCE.sha256). For an individual result, request the relevant table or predictions instead. Keep the archive outside Git.
+For the analyses in the article, request **VCtoxBench_data.zip** from the corresponding author. This smaller package contains the scores and panel tables. Keep it outside the checkout. Use the analysis environment above.
 
 ~~~bash
-make prepare ARCHIVE="/path/to/study-archive.zip"
+make check-scores SCORES=/path/to/VCtoxBench_data.zip
+make scores SCORES=/path/to/VCtoxBench_data.zip
+~~~
+
+The first command checks the package digest, matches the [score scripts](paper/scores/) to the archived code, verifies 114 files for 24 figures and runs the [article checks](paper/checks/). The second also recomputes the supplementary analyses in [additional](paper/scores/additional/) and [revision](paper/scores/revision/). Each command uses a temporary directory. To retain the 60 fold selections for Table S6A and the validation and test gains for Fig. 2, use a new output directory.
+
+~~~bash
+.venv/bin/python -B tools/scores.py /path/to/VCtoxBench_data.zip --quick --output .work/selections
+~~~
+
+### Replaying the full analysis
+
+The authors hold the full computational archive separately. The following commands require an authorised copy that matches [RESOURCE.sha256](RESOURCE.sha256). For an individual result, request the relevant table or predictions instead. Keep the archive outside Git. Request **VCtoxBench_inputs.zip** for the commit cited in the paper. Earlier packages have different manifests. This version preserves the final NCATS property in each SDF record, computes within-fold differences before dividing midranks by fold size, and includes the updated ensemble comparisons and plots.
+
+~~~bash
+make prepare ARCHIVE="/path/to/VCtoxBench_inputs.zip"
 make reproduce
 make audits
 make estimates JOBS=4
@@ -50,10 +65,17 @@ Generating figures uses a separate [Python 3.10 environment](study/benchmark/env
 ~~~bash
 make setup-figures FIG_PYTHON=python3.10
 make figures
+make check-plots
 make workbook
 ~~~
 
 Outputs are written under <code>.work/graphics/edition/</code> and <code>.work/workbook/final/</code>.
+
+The full render includes all 47 graphics. To export only the figures in the paper with their published numbering, use the [export script](tools/export_plates.py) in a separate environment with PyMuPDF 1.28.2. It verifies that renumbering preserves the rendered images and text. The optional workbook uses the full archive numbering. For the article's tables use the score package above.
+
+~~~bash
+python -B tools/export_plates.py .work/graphics/edition paper-figures
+~~~
 
 ### Scope of reproduction
 
@@ -61,7 +83,7 @@ Recalculating statistics from held-out scores conditions on the fitted models. R
 
 ## Verified snapshot
 
-The CPU badge records a run on Linux with CPython 3.11.15 on 16 December 2026. All ten [tests](tests/) passed on [the study code at 356b169](https://github.com/Chan-Hee/vctoxbench/tree/356b169b5b70bca63be122dc1a332a3c4872a772). Re-run them locally with <code>make test</code>.
+The CPU badge records a run on Linux with CPython 3.11.15 on 17 December 2026. All ten [tests](tests/) passed for this [study manifest](MANIFEST.sha256). Re-run them locally with <code>make test</code>.
 
 | Check | Input | Verified result |
 |---|---|---|
