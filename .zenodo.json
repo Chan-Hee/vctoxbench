@@ -1,0 +1,27 @@
+{
+  "title": "VCtoxBench: Virtual cell benchmarking for chemical toxicity prediction beyond structure-based QSAR",
+  "creators": [
+    {
+      "name": "Lee, Chanhee",
+      "orcid": "0000-0001-9643-7159",
+      "affiliation": "School of Systems Biomedical Science, Soongsil University, Seoul, Republic of Korea"
+    },
+    {
+      "name": "Ryu, Jae Yong",
+      "orcid": "0000-0003-0603-1599",
+      "affiliation": "School of Systems Biomedical Science, Soongsil University, Seoul, Republic of Korea"
+    }
+  ],
+  "description": "VCtoxBench benchmarks predicted and measured gene expression alongside structure-based QSAR in HepaRG and MCF-7 cells. The software includes scaffold-based evaluation, paired comparisons, ranking analyses and screening simulations. See the reproduction guide for the matching data downloads and analysis environments.",
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "QSAR",
+    "Virtual cells",
+    "Bioactivity prediction",
+    "Toxicogenomics",
+    "Perturbation prediction"
+  ]
+}

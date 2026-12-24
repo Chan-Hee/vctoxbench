@@ -1,16 +1,48 @@
-# vctoxbench
+# VCtoxBench
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?logo=opensourceinitiative&logoColor=white)](LICENSE) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?logo=python&logoColor=white)](study/benchmark/env/analysis.txt) [![CPU tests: 10 of 10 verified](https://img.shields.io/badge/CPU%20tests-10%2F10-23856B.svg?logo=linux&logoColor=white)](REPRODUCE.md#verified-snapshot) [![Cite this software](https://img.shields.io/badge/Cite-CFF-65589F.svg?logo=github&logoColor=white)](CITATION.cff)
+**Do virtual cell predictions improve structure-based QSAR?**
 
-**VCtoxBench | Testing whether virtual cell predictions improve structure-based QSAR**
+[Chanhee Lee](https://orcid.org/0000-0001-9643-7159) and [Jae Yong Ryu](https://orcid.org/0000-0003-0603-1599) · Soongsil University
 
-Chanhee Lee and Jae Yong Ryu · Soongsil University
+[![Data release 1.0](https://img.shields.io/badge/Data-v1.0-087F8C.svg?logo=github&logoColor=white)](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?logo=python&logoColor=white)](study/benchmark/env/analysis.txt)
+[![CPU tests: 10 of 10 verified](https://img.shields.io/badge/CPU%20tests-10%2F10-23856B.svg?logo=linux&logoColor=white)](REPRODUCE.md#verified-snapshot)
+[![Cite this software](https://img.shields.io/badge/Cite-CFF-65589F.svg?logo=github&logoColor=white)](CITATION.cff)
 
-Can virtual cells distinguish chemicals that receive similar QSAR scores? We evaluated **13 model families** and compared **eight** on a common set of genes and exposure conditions. When QSAR ranked active and inactive chemicals side by side, measured expression separated them more reliably than predicted expression did.
+[**Download data**](#download-the-data) · [Run the benchmark](#quick-start) · [Analysis code](#analysis-code) · [Data sources](#data-sources) · [Cite](#citation)
+
+We evaluated **13 model families** across **six assays** in HepaRG and MCF-7 cells. Eight families shared a common set of genes and exposure conditions. In pairs that QSAR ranked consecutively, measured expression helped distinguish active from inactive chemicals more often than predicted expression did.
+
+<p align="center">
+  <a href="results/_paper/Figure1.png"><img width="720" src="results/_paper/Figure1.png" alt="Acetaminophen illustrates the two expression screens, assay coverage, validation on held-out scaffolds and selection for follow-up testing."></a>
+</p>
+
+**Figure 1. From exposure to chemical selection.** The example follows acetaminophen from the HepaRG and MCF-7 screens to a ranked list for follow-up testing.
+
+## Download the data
+
+[**VCtoxBench data, version 1.0**](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0) covers 1,839 chemicals and 11,097 held-out chemical–task pairs. Choose a file based on your question.
+
+| Goal | Download | Size |
+|---|---|---:|
+| Recalculate the 12 primary comparisons or other score-level analyses | [Scores and standalone scripts](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_scores_v1.0.zip) | 52.9 MB |
+| Inspect an individual panel or table | [Excel workbook](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_source_data_v1.0.xlsx) | 17.3 MB |
+| Explore intermediate results, model selections and sensitivity analyses | [Extended derived data](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_derived_v1.0.zip) | 1.61 GB |
+
+[SHA-256 checksums](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/SHA256SUMS.txt) · [Release notes](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0)
+
+For a standalone analysis, extract the scores ZIP and follow its README. To use the repository instead, keep the ZIP outside the checkout and run the following command after [setup](#quick-start).
+
+~~~bash
+make scores SCORES=/path/to/VCtoxBench_scores_v1.0.zip
+~~~
+
+The [reproduction guide](REPRODUCE.md#article-results) includes a shorter check and explains which steps require the original providers’ resources. The score-level analysis runs on a CPU with no model downloads.
 
 ## Quick start
 
-Run the tests and a small screening example on Linux with Python 3.11. It uses synthetic data and runs on a CPU.
+The CPU example uses synthetic data. Run it on Linux with Python 3.11. For exact reproduction of data version 1.0, use the [v1.0.0 software release](https://github.com/Chan-Hee/vctoxbench/tree/v1.0.0).
 
 ~~~bash
 git clone https://github.com/Chan-Hee/vctoxbench.git
@@ -19,34 +51,6 @@ make setup
 make test
 make example
 ~~~
-
-[Reproduction guide](REPRODUCE.md) · [Analysis code](#analysis-code) · [Data sources](#data-sources) · [Citation](#citation)
-
-## Download the data
-
-[**VCtoxBench data, version 1.0**](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0) covers 1,839 chemicals and 11,097 held-out chemical–task pairs. Choose a file based on your question.
-
-| Goal | Download |
-|---|---|
-| Recalculate the 12 primary comparisons or other score-level analyses | [Scores and standalone scripts](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_scores_v1.0.zip) |
-| Inspect an individual panel or table | [Excel workbook](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_source_data_v1.0.xlsx) |
-| Explore intermediate results, model selections and sensitivity analyses | [Extended derived data](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_derived_v1.0.zip) |
-
-For the statistical checks, download only the scores ZIP. Run the following after `make setup` with the ZIP outside the repository.
-
-~~~bash
-make scores SCORES=/path/to/VCtoxBench_scores_v1.0.zip
-~~~
-
-The [reproduction guide](REPRODUCE.md#article-results) includes a shorter check and explains which steps require the original providers’ resources. The score-level analysis runs on a CPU with no model downloads.
-
-## Study design
-
-<p align="center">
-  <a href="results/_paper/Figure1.png"><img width="720" src="results/_paper/Figure1.png" alt="Acetaminophen illustrates the two expression screens, assay coverage, validation on held-out scaffolds and selection for follow-up testing."></a>
-</p>
-
-**Figure 1. From exposure to chemical selection.** The example follows acetaminophen from the HepaRG and MCF-7 screens to a ranked list for follow-up testing.
 
 ## Analysis code
 
