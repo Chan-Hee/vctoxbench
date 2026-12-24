@@ -66,7 +66,7 @@ workbook: verify
 .PHONY: scores check-scores check-plots
 SCORES ?=
 scores check-scores:
-	@test -n "$(SCORES)" || { echo 'Set SCORES to the path of VCtoxBench_data.zip' >&2; exit 2; }
+	@test -n "$(SCORES)" || { echo 'Set SCORES to the path of VCtoxBench_scores_v1.0.zip' >&2; exit 2; }
 	"$(PY)" -B tools/scores.py "$(SCORES)" $(if $(filter check-scores,$@),--quick,)
 
 check-plots: verify

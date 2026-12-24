@@ -17,26 +17,36 @@ The ten tests cover equal weighting across tasks, incomplete task sets, integer 
 
 The two primary screens are [HepaRG, 24 h](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284321) and [MCF-7, 6 h](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE272548). We checked pathway rankings in a [second HepaRG study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296254) and examined MCF-7 exposure conditions in [GSE162855](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162855) and [GSE249377](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249377).
 
-Scaffold assignments, held-out predictions and figure data are available from the corresponding author, Jae Yong Ryu, on reasonable request. Please specify the analysis or figure and panel. For the primary comparison, request predictions for the two-candidate selection rule. The eight-family analysis uses a different selection rule.
+The bioactivity labels derive from the [LDH study](https://doi.org/10.1038/s41540-020-00166-2), the development partition of the [Hansen Ames benchmark](https://doi.org/10.1021/ci900161g) and the [Tox21 challenge](https://doi.org/10.3389/fenvs.2015.00085). Imaging features derive from [Harrill, supplemental file S3](https://doi.org/10.23645/epacomptox.24061563.v1).
+
+[Download data version 1.0](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0). The scores ZIP contains the analysis-ready predictions, scaffold assignments, figure data and checks. The workbook provides the same study results by panel and table. The optional derived archive retains the intermediate file layout, including exploratory analyses. Use its inventory to locate earlier outputs and matching files. Use the scores ZIP for the final comparisons.
 
 ### Article results
 
-For the analyses in the article, request **VCtoxBench_data.zip** from the corresponding author. This smaller package contains the scores and panel tables. Keep it outside the checkout. Use the analysis environment above.
+Download [VCtoxBench_scores_v1.0.zip](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_scores_v1.0.zip) outside the checkout. No other archive is needed. For the 12 primary comparisons alone, run the first command below in the analysis environment. It uses NumPy, reads only four verified tables and recalculates the paired confidence intervals, permutation probabilities and Holm adjustment.
 
 ~~~bash
-make check-scores SCORES=/path/to/VCtoxBench_data.zip
-make scores SCORES=/path/to/VCtoxBench_data.zip
+.venv/bin/python -B paper/checks/verify_primary.py /path/to/VCtoxBench_scores_v1.0.zip
 ~~~
 
-The first command checks the package digest, matches the [score scripts](paper/scores/) to the archived code, verifies 114 files for 24 figures and runs the [article checks](paper/checks/). The second also recomputes the supplementary analyses in [additional](paper/scores/additional/) and [revision](paper/scores/revision/). Each command uses a temporary directory. To retain the 60 fold selections for Table S6A and the validation and test gains for Fig. 2, use a new output directory.
+For a broader check use either of these commands.
 
 ~~~bash
-.venv/bin/python -B tools/scores.py /path/to/VCtoxBench_data.zip --quick --output .work/selections
+make check-scores SCORES=/path/to/VCtoxBench_scores_v1.0.zip
+make scores SCORES=/path/to/VCtoxBench_scores_v1.0.zip
 ~~~
 
-### Replaying the full analysis
+Both commands check the package digest, match the [score scripts](paper/scores/) to the archived code, verify 114 files for 24 figures, repeat the primary tests and run the [article checks](paper/checks/). The second also recomputes the supplementary analyses in [additional](paper/scores/additional/) and [revision](paper/scores/revision/). Each command uses a temporary directory. To retain the 60 fold selections for Table S6A and the validation and test gains for Fig. 2, use a new output directory.
 
-The authors hold the full computational archive separately. The following commands require an authorised copy that matches [RESOURCE.sha256](RESOURCE.sha256). For an individual result, request the relevant table or predictions instead. Keep the archive outside Git. Request **VCtoxBench_inputs.zip** for the commit cited in the paper. Earlier packages have different manifests. This version preserves the final NCATS property in each SDF record, computes within-fold differences before dividing midranks by fold size, and includes the updated ensemble comparisons and plots.
+~~~bash
+.venv/bin/python -B tools/scores.py /path/to/VCtoxBench_scores_v1.0.zip --quick --output .work/selections
+~~~
+
+The standalone route in the ZIP's README works without a Git checkout. The two Make targets also accept the original, checksum-matched `VCtoxBench_data.zip` for compatibility.
+
+### Full internal workspace
+
+The following commands apply only to the separate author archive `VCtoxBench_inputs.zip`, which includes external inputs and graphics assets. The public scores and derived archives serve different purposes and cannot be used with `make prepare`. Keep the full archive outside Git. The workspace requires an exact match to [RESOURCE.sha256](RESOURCE.sha256). This version preserves the final NCATS property in each SDF record, computes within-fold differences before dividing midranks by fold size, and includes the updated ensemble comparisons and plots.
 
 ~~~bash
 make prepare ARCHIVE="/path/to/VCtoxBench_inputs.zip"
@@ -58,7 +68,7 @@ For a new run pass a fresh absolute path as <code>WORK=/path/to/new-run</code> t
 
 ### Figures and tables
 
-The archived plotting scripts generate a wider set of analyses than the article reports. They use the original archive numbering. For a figure data request, use the numbering in the article and its supplement. Older filenames in script messages refer to internal archive names.
+The archived plotting scripts generate a wider set of analyses than the article reports. They use the original archive numbering. For individual figure data, use the workbook or the panel index in the scores archive. Older filenames in script messages refer to internal archive names.
 
 Generating figures uses a separate [Python 3.10 environment](study/benchmark/env/figures.txt) and the graphics assets in the full archive. EPS export requires Cairo, Poppler GLib and GObject.
 
@@ -79,7 +89,7 @@ python -B tools/export_plates.py .work/graphics/edition paper-figures
 
 ### Scope of reproduction
 
-Recalculating statistics from held-out scores conditions on the fitted models. Refitting requires raw counts, model checkpoints and the software and hardware described in the archive’s <code>benchmark/UPSTREAM.md</code>. See the [reconstruction code](study/benchmark/reconstruct.py) and the terms of the respective data and model providers.
+Recalculating statistics from held-out scores conditions on the fitted models. Refitting requires raw counts, model checkpoints and the software and hardware described in the full workspace’s <code>benchmark/UPSTREAM.md</code>. See the [reconstruction code](study/benchmark/reconstruct.py) and the terms of the respective data and model providers.
 
 ## Verified snapshot
 

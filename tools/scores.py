@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 PAPER = Path(__file__).resolve().parents[1] / "paper"
-EXPECTED = "f2ac594a93b16c232af3e46d754bd3c12f26f3255bb43c8400d57cd8382662eb"
+PUBLIC = "81bc4a518547fa3dcf3491d5340cc3846c508e7d2d49095cd51961ca3fc82221"
+LEGACY = "f2ac594a93b16c232af3e46d754bd3c12f26f3255bb43c8400d57cd8382662eb"
 
 
 def choices(root, destination):
@@ -36,19 +37,29 @@ def main():
     with TemporaryDirectory(prefix="vctoxbench-") as tmp:
         root = Path(tmp) / "VCtoxBench"
         with args.archive.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != EXPECTED:
-                parser.error("Use the unmodified VCtoxBench_data.zip for this edition")
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if digest not in (PUBLIC, LEGACY):
+                parser.error("Use the unmodified VCtoxBench_scores_v1.0.zip or legacy VCtoxBench_data.zip")
             stream.seek(0)
             with ZipFile(stream) as archive:
                 archive.extractall(tmp)
         src = PAPER / "scores"
-        scripts = {p.relative_to(src) for p in src.rglob("*.py")}
-        if scripts != {p.relative_to(root) for p in root.rglob("*.py")}:
+        scripts = {p.relative_to(src): p for p in src.rglob("*.py")}
+        if digest == PUBLIC:
+            # Only the public bundle also includes its own standalone runner and checks.
+            for name in ("results_check", "check_data", "check_figure4_controls", "verify5c",
+                         "verify_5_6", "verify_new", "verify_fig3", "selection_check"):
+                key = Path("checks", name + ".py")
+                scripts[key] = PAPER / key
+            scripts[Path("paired/verify_primary.py")] = PAPER / "checks/verify_primary.py"
+        expected = set(scripts)
+        if digest == PUBLIC:
+            expected.add(Path("run_replay.py"))
+        if expected != {p.relative_to(root) for p in root.rglob("*.py")}:
             raise ValueError("Score script inventory differs")
-        for name in scripts:
-            if (src / name).read_bytes() != (root / name).read_bytes():
+        for name, path in scripts.items():
+            if path.read_bytes() != (root / name).read_bytes():
                 raise ValueError(f"Score code mismatch: {name}")
-            shutil.copyfile(src / name, root / name)
 
         def run(script, *inputs):
             print(f"Checking {script.name}", flush=True)
@@ -56,6 +67,7 @@ def main():
                            env=dict(os.environ, NEWD=str(root)), check=True)
 
         run(root / "check.py")
+        run(PAPER / "checks/verify_primary.py", root)
         for check in ("results_check", "check_data", "check_figure4_controls",
                       "verify5c", "verify_5_6", "verify_new"):
             run(PAPER / "checks" / (check + ".py"), root)

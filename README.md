@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?logo=opensourceinitiative&logoColor=white)](LICENSE) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?logo=python&logoColor=white)](study/benchmark/env/analysis.txt) [![CPU tests: 10 of 10 verified](https://img.shields.io/badge/CPU%20tests-10%2F10-23856B.svg?logo=linux&logoColor=white)](REPRODUCE.md#verified-snapshot) [![Cite this software](https://img.shields.io/badge/Cite-CFF-65589F.svg?logo=github&logoColor=white)](CITATION.cff)
 
-**Virtual cell predictions of HepaRG and MCF-7 responses add little to structure-based QSAR across six toxicological endpoints**
+**VCtoxBench | Testing whether virtual cell predictions improve structure-based QSAR**
 
 Chanhee Lee and Jae Yong Ryu · Soongsil University
 
@@ -22,7 +22,23 @@ make example
 
 [Reproduction guide](REPRODUCE.md) · [Analysis code](#analysis-code) · [Data sources](#data-sources) · [Citation](#citation)
 
-To check the paper from held-out predictions, use the [score replay](REPRODUCE.md#article-results) with the companion data package. The [figure exporter](tools/export_plates.py) maps the full graphics archive to the six main and 18 supplementary figures.
+## Download the data
+
+[**VCtoxBench data, version 1.0**](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0) covers 1,839 chemicals and 11,097 held-out chemical–task pairs. Choose a file based on your question.
+
+| Goal | Download |
+|---|---|
+| Recalculate the 12 primary comparisons or other score-level analyses | [Scores and standalone scripts](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_scores_v1.0.zip) |
+| Inspect an individual panel or table | [Excel workbook](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_source_data_v1.0.xlsx) |
+| Explore intermediate results, model selections and sensitivity analyses | [Extended derived data](https://github.com/Chan-Hee/vctoxbench/releases/download/v1.0.0/VCtoxBench_derived_v1.0.zip) |
+
+For the statistical checks, download only the scores ZIP. Run the following after `make setup` with the ZIP outside the repository.
+
+~~~bash
+make scores SCORES=/path/to/VCtoxBench_scores_v1.0.zip
+~~~
+
+The [reproduction guide](REPRODUCE.md#article-results) includes a shorter check and explains which steps require the original providers’ resources. The score-level analysis runs on a CPU with no model downloads.
 
 ## Study design
 
@@ -51,9 +67,11 @@ To check the paper from held-out predictions, use the [score replay](REPRODUCE.m
 
 We evaluated LDH release, bacterial mutagenicity (Ames), antioxidant response element activation, mitochondrial membrane potential loss, and activation of the aryl hydrocarbon and oestrogen receptors (AhR and ERα). Each assay and exposure setting defines one task. Chemicals were grouped by scaffold for five outer test folds and four inner validation folds.
 
-The [reproduction guide](REPRODUCE.md#study-data) links the other expression studies and explains how to request scaffold assignments, held-out predictions or data for a specific figure.
+See [Study data](REPRODUCE.md#study-data) for the other expression screens and the sources of the assay calls and imaging features.
 
 ## Citation
+
+For the dataset, cite Lee C and Ryu JY (2026). [VCtoxBench: held-out predictions and statistical analyses for six bioactivity assays in HepaRG and MCF-7 cells](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0). Version 1.0. Original data contributions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Use [CITATION.cff](CITATION.cff) to cite the software and include the Git commit used for your analysis.
 
