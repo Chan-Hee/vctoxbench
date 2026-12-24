@@ -19,7 +19,9 @@ The two primary screens are [HepaRG, 24 h](https://www.ncbi.nlm.nih.gov/geo/quer
 
 The bioactivity labels derive from the [LDH study](https://doi.org/10.1038/s41540-020-00166-2), the development partition of the [Hansen Ames benchmark](https://doi.org/10.1021/ci900161g) and the [Tox21 challenge](https://doi.org/10.3389/fenvs.2015.00085). Imaging features derive from [Harrill, supplemental file S3](https://doi.org/10.23645/epacomptox.24061563.v1).
 
-[Download data version 1.0](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0). The scores ZIP contains the analysis-ready predictions, scaffold assignments, figure data and checks. The workbook provides the same study results by panel and table. The optional derived archive retains the intermediate file layout, including exploratory analyses. Use its inventory to locate earlier outputs and matching files. Use the scores ZIP for the final comparisons.
+[Zenodo dataset, version 1.0](https://doi.org/10.5281/zenodo.25588701) · [GitHub downloads](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0)
+
+The scores ZIP contains the analysis-ready predictions, scaffold assignments, figure data and checks. The workbook provides the same study results by panel and table. The optional derived archive retains the intermediate file layout, including exploratory analyses. Use its inventory to locate earlier outputs and matching files. Use the scores ZIP for the final comparisons.
 
 ### Article results
 

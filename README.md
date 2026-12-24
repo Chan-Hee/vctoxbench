@@ -4,6 +4,7 @@
 
 [Chanhee Lee](https://orcid.org/0000-0001-9643-7159) and [Jae Yong Ryu](https://orcid.org/0000-0003-0603-1599) · Soongsil University
 
+[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25588701.svg)](https://doi.org/10.5281/zenodo.25588701)
 [![Data release 1.0](https://img.shields.io/badge/Data-v1.0-087F8C.svg?logo=github&logoColor=white)](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?logo=python&logoColor=white)](study/benchmark/env/analysis.txt)
@@ -75,7 +76,7 @@ See [Study data](REPRODUCE.md#study-data) for the other expression screens and t
 
 ## Citation
 
-For the dataset, cite Lee C and Ryu JY (2026). [VCtoxBench: held-out predictions and statistical analyses for six bioactivity assays in HepaRG and MCF-7 cells](https://github.com/Chan-Hee/vctoxbench/releases/tag/v1.0.0). Version 1.0. Original data contributions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+For the dataset, cite Lee C and Ryu JY (2026). [VCtoxBench: held-out predictions and statistical analyses for six bioactivity assays in HepaRG and MCF-7 cells](https://doi.org/10.5281/zenodo.25588701). Zenodo, version 1.0. DOI [`10.5281/zenodo.25588701`](https://doi.org/10.5281/zenodo.25588701). Original data contributions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Use [CITATION.cff](CITATION.cff) to cite the software and include the Git commit used for your analysis.
 
